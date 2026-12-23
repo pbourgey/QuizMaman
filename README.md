@@ -7,7 +7,7 @@ Site : https://pbourgey.github.io/QuizMaman/
 
 ## Personnaliser le quiz
 
-Tout est dans [`src/config.ts`](src/config.ts) : le pays à trouver, la phrase finale, la liste des indices et les GIF.
+Tout est dans [`src/config.ts`](src/config.ts) : le pays à trouver, la phrase finale, et, pour chaque erreur, l'indice et le GIF affichés.
 
 ## La photo d'accueil
 
@@ -15,7 +15,7 @@ Le dépôt est public, donc la photo n'y est stockée que **chiffrée**, dans `p
 Le site la déchiffre dans le navigateur avec le mot de passe de la famille, puis le retient sur l'appareil.
 Les majuscules, les accents, les espaces et les tirets ne comptent pas.
 
-Pour changer la photo ou le mot de passe (12 lettres ou chiffres au minimum) :
+Pour changer la photo ou le mot de passe (8 lettres ou chiffres au minimum) :
 
 ```bash
 MOT_DE_PASSE="nouveau mot de passe" npm run photo -- chemin/vers/la-photo.jpg

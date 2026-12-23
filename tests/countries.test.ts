@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ANSWER, HINTS, WRONG_GIFS } from '../src/config';
+import { ANSWER, CLUES } from '../src/config';
 import data from '../src/countries.json';
 
 describe('données du quiz', () => {
@@ -17,8 +17,11 @@ describe('données du quiz', () => {
     }
   });
 
-  it('a au moins un indice et un GIF', () => {
-    expect(HINTS.length).toBeGreaterThan(0);
-    expect(WRONG_GIFS.length).toBeGreaterThan(1);
+  it('a un indice et un GIF pour chaque erreur', () => {
+    expect(CLUES).toHaveLength(9);
+    for (const { hint, gif } of CLUES) {
+      expect(hint).not.toBe('');
+      expect(gif).toMatch(/^https:\/\/i\.giphy\.com\/media\/\w+\/giphy\.webp$/);
+    }
   });
 });

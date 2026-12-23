@@ -5,39 +5,29 @@ export const ANSWER = 'NO';
 
 export const WIN_TEXT = 'ON PART EN NORVEGE';
 
-/**
- * Indices donnés dans l'ordre, un par mauvaise réponse, du plus vague au plus évident.
- * Une fois la liste épuisée, le dernier indice est répété.
- */
-export const HINTS = [
-  'indice 1',
-  'indice 2',
-  'indice 3',
-  'indice 4',
-  'indice 5',
-  'indice 6',
-  'indice 7',
-  'indice 8',
-  'indice 9',
-  'indice 10',
-];
-
 const giphy = (id: string) => `https://i.giphy.com/media/${id}/giphy.webp`;
 
 /** Le chien qui danse. */
 export const WIN_GIF = giphy('ePqLcc4tCsqnDvLudl');
 
-/** GIF moqueurs, choisis sur https://giphy.com/search/mocking. */
-export const WRONG_GIFS = [
-  'fb5lozVxhBwVFFByW8',
-  'QUXYcgCwvCm4cKcrI3',
-  'APiEylXSVzGD7dSque',
-  '0SVAVxeJsnJ1WRMIPX',
-  'UR4VtC0c3o7wTzofD4',
-  '14bCcKKEpe1qN2',
-  'M8xmO5ZcLPtAY',
-  '9VyYOgyR7krtIcQ4dz',
-  '1rL3hRI9WdY1vDxtW5',
-  '5oVt3GSJuXKP6',
-  'bQdHvJhKCsqhIrULkK',
-].map(giphy);
+export interface Clue {
+  hint: string;
+  gif: string;
+}
+
+/**
+ * Ce qui s'affiche à chaque erreur, dans l'ordre : 1re erreur, 2e erreur…
+ * Une fois la liste épuisée, la dernière ligne est répétée.
+ * Le code du GIF est la fin de son adresse sur giphy.com.
+ */
+export const CLUES: Clue[] = [
+  { hint: "Nombre d'habitants : 5,6 millions. Superficie : 385 000 km²", gif: giphy('GpyS1lJXJYupG') },
+  { hint: "Son plat national est un ragoût rustique d'agneau et de chou blanc mijoté", gif: giphy('fUYhyT9IjftxrxJXcE') },
+  { hint: 'Là-bas, il y a une famille royale', gif: giphy('ZqlvCTNHpqrio') },
+  { hint: "C'est le pays du groupe a-ha, celui de « Take On Me »", gif: giphy('O5NyCibf93upy') },
+  { hint: 'On y paie en couronnes', gif: giphy('8f7PTNGIBuxSiVHmCt') },
+  { hint: "C'est le pays le plus médaillé de l'histoire des Jeux d'hiver", gif: giphy('fb5lozVxhBwVFFByW8') },
+  { hint: "C'est un des plus gros producteurs de saumon du monde", gif: giphy('0SVAVxeJsnJ1WRMIPX') },
+  { hint: 'On y va pour voir les fjords', gif: giphy('tXL4FHPSnVJ0A') },
+  { hint: 'Bon... fais un effort stp', gif: giphy('JtQc9M7l1KUGQ') },
+];

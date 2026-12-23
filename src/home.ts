@@ -22,7 +22,9 @@ function savePassword(password: string): void {
 }
 
 async function loadEncryptedPhoto(): Promise<Uint8Array<ArrayBuffer>> {
-  const response = await fetch('./photo.enc');
+  // Revalide le cache : sinon, après un changement de mot de passe, le navigateur
+  // pourrait garder quelques minutes la photo chiffrée avec l'ancien.
+  const response = await fetch('./photo.enc', { cache: 'no-cache' });
   if (!response.ok) throw new Error(`photo.enc : HTTP ${response.status}`);
   return new Uint8Array(await response.arrayBuffer());
 }

@@ -1,14 +1,14 @@
 import '@fontsource/shrikhand/latin-400.css';
 import '@fontsource-variable/figtree/wght.css';
 import './styles.css';
-import { ANSWER, HINTS, WIN_GIF, WIN_TEXT, WRONG_GIFS } from './config';
+import { ANSWER, CLUES, WIN_GIF, WIN_TEXT } from './config';
 import { byId } from './dom';
 import { Game, wrongSentence } from './game';
 import { initHome } from './home';
 import { WorldMap, type Country } from './map';
 import { Popup } from './popup';
 
-const game = new Game({ answer: ANSWER, hints: HINTS, gifs: WRONG_GIFS });
+const game = new Game(ANSWER, CLUES);
 const popup = new Popup();
 const map = new WorldMap(byId('map'), guess);
 
@@ -41,7 +41,7 @@ function guess(country: Country): void {
     hint: result.hint,
     button: 'Choisir un meilleur pays',
   });
-  preload(game.peekGif());
+  preload(game.nextClue.gif);
 }
 
 /** Sur un écran étroit, la carte dépasse et défile : on la centre sur l'Europe. */
@@ -56,5 +56,5 @@ void initHome(() => {
   quiz.focus({ preventScroll: true });
   centerMap();
   preload(WIN_GIF);
-  preload(game.peekGif());
+  preload(game.nextClue.gif);
 });

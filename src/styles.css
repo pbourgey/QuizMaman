@@ -448,6 +448,7 @@ h2 {
 .popup-hint {
   padding: 0.6em 1em;
   background: #fff1c2;
+  text-wrap: balance;
   border-radius: 8px;
   font-weight: 600;
 }
