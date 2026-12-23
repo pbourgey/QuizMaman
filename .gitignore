@@ -7,3 +7,7 @@ dist/
 *.jpeg
 *.png
 *.heic
+
+# Seules exceptions : les icônes de l'application.
+!public/icon-*.png
+!public/apple-touch-icon.png
