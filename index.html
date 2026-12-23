@@ -33,9 +33,10 @@
           <div class="postcard-text">
             <h1>Le voyage <span class="nowrap">des Dadous</span></h1>
             <form id="unlock" class="unlock" hidden>
+              <p id="password-clue" class="unlock-clue">L'un des plus beaux jours de ta vie (j'espère)&nbsp;:</p>
               <label for="password">Mot de passe de la famille</label>
               <div class="unlock-row">
-                <input id="password" name="password" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required />
+                <input id="password" aria-describedby="password-clue" name="password" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required />
                 <button type="submit" class="button">Ouvrir</button>
               </div>
               <p id="unlock-message" class="unlock-message" role="alert"></p>
@@ -51,7 +52,10 @@
       <div class="popup-card">
         <div class="popup-gif"><img id="popup-gif" alt="" /></div>
         <h2 id="popup-title"></h2>
-        <p id="popup-hint" class="popup-hint"></p>
+        <div class="popup-hint">
+          <p class="popup-hint-label">Indice&nbsp;:</p>
+          <p id="popup-hint"></p>
+        </div>
         <button id="popup-close" type="button" class="button button-big"></button>
       </div>
     </dialog>

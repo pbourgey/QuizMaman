@@ -49,7 +49,7 @@ export class Popup {
     this.#image.src = content.gif;
     this.#title.textContent = content.title;
     this.#hint.textContent = content.hint ?? '';
-    this.#hint.hidden = !content.hint;
+    this.#hint.parentElement!.hidden = !content.hint;
     this.#close.textContent = content.button;
     this.#dialog.classList.toggle('is-win', content.celebrate === true);
     this.#dialog.showModal();
