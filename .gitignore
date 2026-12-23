@@ -1,0 +1,9 @@
+node_modules/
+dist/
+
+# La photo en clair ne doit jamais arriver dans le dépôt public.
+*.webp
+*.jpg
+*.jpeg
+*.png
+*.heic
