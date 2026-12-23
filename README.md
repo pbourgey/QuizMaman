@@ -13,7 +13,8 @@ Tout est dans [`src/config.ts`](src/config.ts) : le pays à trouver, la phrase f
 
 Le dépôt est public, donc la photo n'y est stockée que **chiffrée**, dans `public/photo.enc`.
 Le site la déchiffre dans le navigateur avec le mot de passe de la famille, puis le retient sur l'appareil.
-Les majuscules, les accents, les espaces et les tirets ne comptent pas.
+Les majuscules, les accents, les espaces, les tirets et les barres obliques ne comptent pas.
+Si c'est une date, l'année peut s'écrire sur deux ou quatre chiffres.
 
 Pour changer la photo ou le mot de passe (8 lettres ou chiffres au minimum) :
 

@@ -174,18 +174,17 @@ h1 {
   width: 100%;
 }
 
-.unlock-clue {
-  margin-bottom: 0.9rem;
+.unlock label {
+  display: block;
   font-size: 1.2rem;
   font-weight: 700;
   line-height: 1.3;
   text-wrap: balance;
 }
 
-.unlock label {
-  display: block;
-  margin-bottom: 0.4rem;
-  font-weight: 600;
+.unlock-format {
+  margin: 0.2rem 0 0.8rem;
+  font-size: 0.875rem;
 }
 
 .unlock-row {

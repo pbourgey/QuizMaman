@@ -7,6 +7,12 @@ describe('chiffrement de la photo', () => {
     expect(normalizePassword(' Été-à la  Plage ')).toBe('etealaplage');
   });
 
+  it('accepte une date avec l’année sur deux ou quatre chiffres', () => {
+    for (const date of ['01/02/03', '010203', '01/02/2003', '01-02-2003', '01022003']) {
+      expect(normalizePassword(date)).toBe('01022003');
+    }
+  });
+
   it('se déchiffre avec le bon mot de passe seulement', async () => {
     const data = new TextEncoder().encode('une photo');
     const encrypted = await encrypt(data, 'chat-chien-lapin');

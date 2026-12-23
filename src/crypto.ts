@@ -5,12 +5,16 @@ const SALT_BYTES = 16;
 const IV_BYTES = 12;
 const ITERATIONS = 600_000;
 
-/** Ignore les majuscules, les accents, les espaces et les tirets. */
+/**
+ * Ignore les majuscules, les accents, les espaces, les tirets et les barres obliques.
+ * Une date avec l'année sur deux chiffres vaut la même date en 20xx : 01/02/03 = 01/02/2003.
+ */
 export function normalizePassword(password: string): string {
   return password
     .normalize('NFD')
     .toLowerCase()
-    .replace(/[^a-z0-9]/g, '');
+    .replace(/[^a-z0-9]/g, '')
+    .replace(/^(\d{4})(\d{2})$/, (_, dayMonth: string, year: string) => `${dayMonth}20${year}`);
 }
 
 async function deriveKey(password: string, salt: Uint8Array<ArrayBuffer>, usage: KeyUsage): Promise<CryptoKey> {
