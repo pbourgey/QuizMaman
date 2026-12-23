@@ -33,6 +33,19 @@ describe('Game', () => {
     expect(game.canGuess('FR')).toBe(false);
     expect(game.guess('FR')).toBeNull();
   });
+
+  it('permet de voir les autres GIF après la victoire', () => {
+    const game = create();
+    game.guess('SE');
+    game.guess('NO');
+    game.continueAfterWin();
+    expect(game.canGuess('SE')).toBe(false);
+    expect(game.canGuess('NO')).toBe(false);
+    expect(game.guess('NO')).toBeNull();
+    expect(game.guess('FR')).toEqual({ kind: 'wrong', ...CLUES[1] });
+    expect(game.guess('FR')).toBeNull();
+    expect(game.guess('DK')).toEqual({ kind: 'wrong', ...CLUES[2] });
+  });
 });
 
 describe('wrongSentence', () => {

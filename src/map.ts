@@ -4,19 +4,10 @@
 // invisibles qui reçoivent la souris. Comme ces zones ne bougent pas, un pays
 // qui grossit ne vole jamais la souris à son voisin.
 import data from './countries.json';
+import { createSparkle } from './sparkle';
+import { svg } from './svg';
 
 export type Country = (typeof data.countries)[number];
-
-const SVG = 'http://www.w3.org/2000/svg';
-
-function svg<K extends keyof SVGElementTagNameMap>(
-  tag: K,
-  attributes: Record<string, string | number>,
-): SVGElementTagNameMap[K] {
-  const element = document.createElementNS(SVG, tag);
-  for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, String(value));
-  return element;
-}
 
 /** Les petits pays grossissent beaucoup plus que les grands. */
 function growthOf(country: Country): number {
@@ -31,8 +22,12 @@ export class WorldMap {
   readonly #shapes = new Map<string, SVGPathElement>();
   readonly #zones = new Map<string, SVGPathElement>();
   readonly #shapeLayer = svg('g', {});
+  /** Le pays trouvé, toujours au-dessus des autres, même quand ils grossissent. */
+  readonly #foundLayer = svg('g', { class: 'found' });
   readonly #label = document.createElement('div');
   readonly #onPick: (country: Country) => void;
+  /** Pays qui ne réagissent plus : les erreurs et le pays trouvé. */
+  readonly #disabled = new Set<string>();
   #hovered: string | null = null;
   #locked = false;
 
@@ -53,7 +48,7 @@ export class WorldMap {
       this.#shapeLayer.append(shape);
       zoneLayer.append(this.#createZone(country));
     }
-    image.append(this.#shapeLayer, zoneLayer);
+    image.append(this.#shapeLayer, this.#foundLayer, zoneLayer);
 
     this.#label.className = 'map-label';
     this.#label.hidden = true;
@@ -68,15 +63,20 @@ export class WorldMap {
     this.#disable(code);
   }
 
-  /** Le pays gagnant est mis en valeur et toute la carte se fige. */
+  /** Le pays gagnant se met à scintiller et toute la carte se fige. */
   markFound(code: string): void {
-    this.#leave();
-    this.#locked = true;
-    this.#root.classList.add('is-locked');
+    this.#disable(code);
+    this.#setLocked(true);
     const shape = this.#shapes.get(code);
-    shape?.classList.add('is-found');
-    if (shape) this.#shapeLayer.append(shape);
-    for (const other of this.#zones.keys()) this.#disable(other);
+    if (!shape) return;
+    shape.classList.add('is-found');
+    const { glow, shine, stars } = createSparkle(shape);
+    this.#foundLayer.append(glow, shape, shine, stars);
+  }
+
+  /** Rend la carte à nouveau jouable, sauf les erreurs et le pays trouvé. */
+  unlock(): void {
+    this.#setLocked(false);
   }
 
   #createZone(country: Country): SVGPathElement {
@@ -109,14 +109,27 @@ export class WorldMap {
   }
 
   #isDisabled(code: string): boolean {
-    return this.#locked || this.#zones.get(code)?.getAttribute('aria-disabled') === 'true';
+    return this.#locked || this.#disabled.has(code);
   }
 
   #disable(code: string): void {
     if (this.#hovered === code) this.#leave();
+    this.#disabled.add(code);
+    this.#updateZone(code);
+  }
+
+  #setLocked(locked: boolean): void {
+    this.#leave();
+    this.#locked = locked;
+    this.#root.classList.toggle('is-locked', locked);
+    for (const code of this.#zones.keys()) this.#updateZone(code);
+  }
+
+  #updateZone(code: string): void {
     const zone = this.#zones.get(code);
-    zone?.setAttribute('aria-disabled', 'true');
-    zone?.removeAttribute('tabindex');
+    const disabled = this.#isDisabled(code);
+    zone?.setAttribute('aria-disabled', String(disabled));
+    zone?.setAttribute('tabindex', disabled ? '-1' : '0');
   }
 
   #pick(country: Country): void {

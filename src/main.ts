@@ -12,6 +12,14 @@ const game = new Game(ANSWER, CLUES);
 const popup = new Popup();
 const map = new WorldMap(byId('map'), guess);
 
+const moreGifs = byId<HTMLButtonElement>('more-gifs');
+moreGifs.addEventListener('click', () => {
+  game.continueAfterWin();
+  map.unlock();
+  moreGifs.hidden = true;
+  byId('quiz').focus({ preventScroll: true });
+});
+
 const preload = (url: string) => {
   new Image().src = url;
 };
@@ -22,6 +30,7 @@ function guess(country: Country): void {
   if (result.kind === 'win') {
     map.markFound(country.code);
     byId('quiz-help').hidden = true;
+    moreGifs.hidden = false;
     popup.open({
       gif: WIN_GIF,
       gifAlt: 'Un chien debout sur ses pattes arrière qui danse',

@@ -15,6 +15,7 @@ export class Game {
   readonly #clues: readonly Clue[];
   readonly #wrong = new Set<string>();
   #won = false;
+  #continued = false;
 
   constructor(answer: string, clues: readonly Clue[]) {
     this.#answer = answer;
@@ -28,7 +29,13 @@ export class Game {
 
   /** Un pays reste jouable tant que la partie continue et qu'il n'a pas déjà été essayé. */
   canGuess(code: string): boolean {
-    return !this.#won && !this.#wrong.has(code);
+    if (this.#won && (!this.#continued || code === this.#answer)) return false;
+    return !this.#wrong.has(code);
+  }
+
+  /** Après la victoire, permet d'essayer les pays restants pour voir les autres GIF. */
+  continueAfterWin(): void {
+    this.#continued = true;
   }
 
   /** Renvoie `null` si ce pays n'est plus jouable. */

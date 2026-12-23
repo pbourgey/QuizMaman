@@ -242,6 +242,11 @@ h1 {
   font-weight: 600;
 }
 
+.more-gifs {
+  margin-left: auto;
+  padding: 0.4em 1.1em;
+}
+
 .map-scroll {
   display: flex;
   padding-top: 3px;
@@ -309,7 +314,65 @@ h1 {
 .country.is-found {
   fill: var(--yellow);
   stroke-width: 2.4;
-  filter: drop-shadow(0 0 14px rgb(255 214 90 / 0.95));
+}
+
+/* Scintillement du pays trouvé : tout partage la même boucle. */
+
+.found {
+  --loop: 3.6s;
+  pointer-events: none;
+}
+
+.found-glow {
+  fill: #ffe07a;
+  stroke: #ffe07a;
+  stroke-width: 10;
+  stroke-linejoin: round;
+  filter: blur(9px);
+  animation: glow var(--loop) ease-in-out infinite;
+}
+
+.found-shine {
+  transform: translateX(calc(-1 * var(--reach)));
+  animation: shine var(--loop) linear infinite;
+}
+
+.found-star {
+  fill: #fff;
+  filter: drop-shadow(0 0 3px rgb(255 190 20 / 0.9));
+  opacity: 0;
+  /* Le reflet traverse le pays pendant les 80 premiers % de la boucle. */
+  animation: twinkle var(--loop) ease-in-out calc(var(--loop) * (0.8 * var(--progress) - 0.16)) infinite;
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  45% {
+    opacity: 1;
+  }
+}
+
+@keyframes shine {
+  80%,
+  100% {
+    transform: translateX(var(--reach));
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  46%,
+  100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-45deg);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(1.15) rotate(0deg);
+  }
 }
 
 .map.is-locked .country:not(.is-found, .is-wrong) {
@@ -533,6 +596,7 @@ h2 {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
