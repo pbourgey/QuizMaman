@@ -27,7 +27,10 @@ export class Popup {
 
   constructor() {
     this.#close.addEventListener('click', () => this.#dialog.close());
-    this.#dialog.addEventListener('close', () => this.#stopConfetti());
+    this.#dialog.addEventListener('close', () => {
+      // L'événement arrive après la fermeture : le popup a pu être rouvert entre-temps.
+      if (!this.#dialog.open) this.#stopConfetti();
+    });
     const frame = this.#image.parentElement!;
     this.#image.addEventListener('load', () => {
       const { naturalWidth: width, naturalHeight: height } = this.#image;
