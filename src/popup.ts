@@ -8,6 +8,7 @@ export interface PopupContent {
   /** Affiché si le GIF ne se charge pas. */
   fallback: string;
   title: string;
+  subtitle?: string;
   hint?: string;
   button: string;
   celebrate?: boolean;
@@ -19,6 +20,7 @@ export class Popup {
   readonly #dialog = byId<HTMLDialogElement>('popup');
   readonly #image = byId<HTMLImageElement>('popup-gif');
   readonly #title = byId('popup-title');
+  readonly #subtitle = byId('popup-subtitle');
   readonly #hint = byId('popup-hint');
   readonly #close = byId<HTMLButtonElement>('popup-close');
   // Le canevas est dans le popup : ailleurs, les confettis passeraient derrière.
@@ -51,6 +53,8 @@ export class Popup {
     this.#image.alt = content.gifAlt;
     this.#image.src = content.gif;
     this.#title.textContent = content.title;
+    this.#subtitle.textContent = content.subtitle ?? '';
+    this.#subtitle.hidden = !content.subtitle;
     this.#hint.textContent = content.hint ?? '';
     this.#hint.parentElement!.hidden = !content.hint;
     this.#close.textContent = content.button;

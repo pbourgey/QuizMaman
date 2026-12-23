@@ -4,6 +4,11 @@
 export const ANSWER = 'NO';
 
 export const WIN_TEXT = 'ON PART EN NORVEGE';
+export const WIN_SUBTITLE = "Et tu ne t'occupes absolument de RIEN !";
+
+/** Messages quand le mot de passe est faux : 1er essai, puis tous les suivants. */
+export const WRONG_PASSWORD_FIRST = "Tu m'en vois très déçu";
+export const WRONG_PASSWORD_NEXT = "NON MAIS T'ABUSES !";
 
 const giphy = (id: string) => `https://i.giphy.com/media/${id}/giphy.webp`;
 

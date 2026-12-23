@@ -1,4 +1,5 @@
 // Page d'accueil : le mot de passe déchiffre la photo, puis le quiz peut commencer.
+import { WRONG_PASSWORD_FIRST, WRONG_PASSWORD_NEXT } from './config';
 import { decrypt } from './crypto';
 import { byId } from './dom';
 
@@ -49,6 +50,7 @@ export async function initHome(onStart: () => void): Promise<void> {
   const start = byId<HTMLButtonElement>('start');
 
   let encrypted: Uint8Array<ArrayBuffer> | null = null;
+  let failures = 0;
   const tryPassword = async (password: string): Promise<boolean> => {
     encrypted ??= await loadEncryptedPhoto();
     const photo = await decrypt(encrypted, password);
@@ -73,7 +75,8 @@ export async function initHome(onStart: () => void): Promise<void> {
     message.textContent = '';
     try {
       if (!(await tryPassword(input.value))) {
-        message.textContent = "Ce n'est pas le bon mot de passe. Vérifie l'orthographe et réessaie.";
+        failures += 1;
+        message.textContent = failures === 1 ? WRONG_PASSWORD_FIRST : WRONG_PASSWORD_NEXT;
         input.select();
       }
     } catch {

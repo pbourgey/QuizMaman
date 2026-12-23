@@ -1,7 +1,7 @@
 import '@fontsource/shrikhand/latin-400.css';
 import '@fontsource-variable/figtree/wght.css';
 import './styles.css';
-import { ANSWER, CLUES, WIN_GIF, WIN_TEXT } from './config';
+import { ANSWER, CLUES, WIN_GIF, WIN_SUBTITLE, WIN_TEXT } from './config';
 import { byId } from './dom';
 import { Game, wrongSentence } from './game';
 import { initHome } from './home';
@@ -36,6 +36,7 @@ function guess(country: Country): void {
       gifAlt: 'Un chien debout sur ses pattes arrière qui danse',
       fallback: '🐕',
       title: WIN_TEXT,
+      subtitle: WIN_SUBTITLE,
       button: 'Youpi',
       celebrate: true,
     });
